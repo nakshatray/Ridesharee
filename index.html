@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06070a" />
+    <meta name="description" content="SmartMove AI – Travel Smarter. Spend Less. Move Better. An AI-powered transportation ecosystem combining route planning, safe ridesharing, commute analytics, and vehicle ownership simulation." />
+    <meta property="og:title" content="SmartMove AI – Startup-Grade Transport Platform" />
+    <meta property="og:description" content="Find the best route, reduce costs, share rides safely, and get AI-powered travel recommendations." />
+    <title>SmartMove AI | Travel Smarter. Spend Less. Move Better.</title>
+  <!-- Google Maps JS API + Places Library (loaded async, non-blocking) -->
+  <script>
+    window.initGoogleMaps = function() { 
+      window._googleMapsReady = true; 
+    };
+    window.gm_authFailure = function() {
+      window._googleMapsError = true;
+      console.warn("Google Maps API failed to authenticate. Falling back to alternative geocoder.");
+    };
+  </script>
+
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

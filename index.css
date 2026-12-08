@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-darkBg: #0a0b10;
+  --color-cardBg: rgba(18, 20, 32, 0.7);
+  --color-glassBorder: rgba(255, 255, 255, 0.08);
+  --color-glassText: rgba(255, 255, 255, 0.7);
+  --color-brandPrimary: #6366f1;
+  --color-brandAccent: #10b981;
+  --color-brandPurple: #a855f7;
+}
+
+@layer base {
+  body {
+    background-color: #0a0b10;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 11, 16, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* Premium Glassmorphism */
+.glass {
+  background: rgba(18, 20, 32, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(20, 22, 37, 0.7) 0%, rgba(13, 14, 24, 0.8) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(99, 102, 241, 0.15);
+  transform: translateY(-2px);
+}
+
+.glass-input {
+  background: rgba(10, 11, 16, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: white;
+  padding: 10px 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.glass-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Aurora Glowing background mesh */
+.aurora-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  overflow: hidden;
+  background: #06070a;
+}
+
+.aurora-orb {
+  position: absolute;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.12;
+  mix-blend-mode: screen;
+}
+
+.aurora-indigo {
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  top: -10%;
+  left: -10%;
+  animation: float 25s ease-in-out infinite;
+}
+
+.aurora-emerald {
+  background: radial-gradient(circle, #10b981 0%, transparent 70%);
+  bottom: -15%;
+  right: -10%;
+  animation: float 30s ease-in-out infinite alternate;
+}
+
+.aurora-purple {
+  background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  animation: float 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(8%, 10%) scale(1.15);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* Text glow */
+.text-glow {
+  text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+/* Leaflet Map custom fixes */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background-color: #1a1d27 !important; /* Dark fallback while tiles load */
+}
+
+/* Fix Leaflet pane stacking so tiles are always BEHIND polylines/markers */
+.leaflet-tile-pane {
+  z-index: 200 !important;
+}
+.leaflet-overlay-pane {
+  z-index: 400 !important;
+}
+.leaflet-shadow-pane {
+  z-index: 500 !important;
+}
+.leaflet-marker-pane {
+  z-index: 600 !important;
+}
+.leaflet-tooltip-pane {
+  z-index: 650 !important;
+}
+.leaflet-popup-pane {
+  z-index: 700 !important;
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  background: rgba(20, 22, 37, 0.9) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4) !important;
+}
+.leaflet-bar a {
+  background: rgba(20, 22, 37, 0.9) !important;
+  color: #d1d5db !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+}
+.leaflet-bar a:hover {
+  background: rgba(99, 102, 241, 0.2) !important;
+  color: white !important;
+}
+.leaflet-popup-content-wrapper {
+  background: rgba(20, 22, 37, 0.95) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: white !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5) !important;
+}
+.leaflet-popup-tip {
+  background: rgba(20, 22, 37, 0.95) !important;
+}
+
+/* Slide Down Animation (mobile nav) */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.25s ease-out forwards;
+}
+
+/* Fade In Up (login/register page cards) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.45s ease-out forwards;
+}
+
+/* Shimmer animation for loading states */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% auto;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(99,102,241,0.3); }
+  50% { box-shadow: 0 0 20px rgba(99,102,241,0.6); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Float animation utility class */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+python-jose[cryptography]
+passlib[bcrypt]
+google-genai
+websockets
+python-dotenv
+httpx
+python-multipart
